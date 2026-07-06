@@ -211,7 +211,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
       <p class="sum-tax" id="sumTax" style="display:none">* Precios antes de IVA (16%).<br>Descuentos aplicables por duración.</p>
       <div class="cta-block">
         <button class="btn-primary" onclick="openModal()"><i class="ti ti-file-invoice"></i> Solicitar cotización formal</button>
-        <button class="btn-wapp" onclick="openWhatsapp()"><i class="ti ti-brand-whatsapp"></i> Consultar por WhatsApp</button>
+        <p style="font-size:10px;color:#4A8AAA;text-align:center;margin:-2px 0 2px;line-height:1.4;">Se preparará un correo con tu selección para que lo envíes desde tu app de correo</p>
+        <button class="btn-wapp" onclick="openWhatsapp()" title="Abre WhatsApp con tu selección prellenada"><i class="ti ti-brand-whatsapp"></i> Consultar por WhatsApp</button>
       </div>
     </div>
   </aside>
@@ -223,7 +224,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
     <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">&times;</button>
     <div id="formView">
       <h3>Solicitar cotización</h3>
-      <p class="modal-sub">Un ejecutivo te contactará en menos de 24 horas con tu propuesta.</p>
+      <p class="modal-sub">Completa tus datos y te prepararemos un correo listo para enviar con el resumen de tu solicitud.</p>
       <div class="form-2col">
         <div class="form-row"><label>Nombre *</label><input id="fNombre" type="text" placeholder="Tu nombre"></div>
         <div class="form-row"><label>Empresa *</label><input id="fEmpresa" type="text" placeholder="Nombre de tu empresa"></div>
@@ -249,15 +250,18 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
       </div>
       <div class="modal-actions">
         <button class="modal-cancel" onclick="closeModal()">Cancelar</button>
-        <button class="modal-send" onclick="sendForm()"><i class="ti ti-send"></i> Enviar solicitud</button>
+        <button class="modal-send" onclick="sendForm()"><i class="ti ti-mail"></i> Preparar correo de solicitud</button>
       </div>
     </div>
     <div class="success-screen" id="successView">
-      <div class="success-icon"><i class="ti ti-check"></i></div>
-      <h4>¡Solicitud enviada!</h4>
-      <p>Recibimos tu cotización. Un ejecutivo de Tribuna Norte te contactará en menos de <strong>24 horas</strong>.<br><br>
-      ¿Tienes prisa? Llámanos al <a href="tel:+528181874657">+52 (81) 81 87 4657</a><br>
-      o escríbenos a <a href="mailto:direccion@tribunanorte.mx">direccion@tribunanorte.mx</a></p>
+      <div class="success-icon"><i class="ti ti-mail-forward"></i></div>
+      <h4>¡Casi listo! Revisa tu correo</h4>
+      <p>Se abrió tu aplicación de correo con toda la información prellenada.<br><br>
+      <strong>Solo falta que presiones "Enviar"</strong> desde tu cliente de correo para que recibamos tu solicitud.<br><br>
+      Si tu correo no se abrió automáticamente, escríbenos directamente a<br>
+      <a href="mailto:direccion@tribunanorte.mx">direccion@tribunanorte.mx</a><br>
+      o llámanos al <a href="tel:+528181874657">+52 (81) 81 87 4657</a></p>
+      <button onclick="closeModal()" style="margin-top:1rem; padding:8px 20px; background:var(--tn-cian); color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cerrar</button>
     </div>
   </div>
 </div>
@@ -447,9 +451,14 @@ function sendForm(){
   const quote=getQuoteText();
   const subject=encodeURIComponent('Solicitud de cotización — Tribuna Norte 2026');
   const body=encodeURIComponent('Nombre: '+nombre+'\nEmpresa: '+empresa+'\nCorreo: '+email+'\nTeléfono: '+tel+'\nObjetivo: '+objetivo+'\n\nEspacios seleccionados:\n'+quote+'\n\nComentarios:\n'+comentarios);
-  window.open('mailto:direccion@tribunanorte.mx?subject='+subject+'&body='+body);
-  document.getElementById('formView').style.display='none';
-  document.getElementById('successView').classList.add('show');
+  const mailLink = 'mailto:direccion@tribunanorte.mx?subject='+subject+'&body='+body;
+  // Open mail client
+  window.location.href = mailLink;
+  // Show next-steps screen after short delay (gives mail client time to open)
+  setTimeout(function(){
+    document.getElementById('formView').style.display='none';
+    document.getElementById('successView').classList.add('show');
+  }, 800);
 }
 
 function openWhatsapp(){
