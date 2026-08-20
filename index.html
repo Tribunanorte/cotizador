@@ -82,6 +82,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 .upsell-body { font-size: 12px; color: #005A8A; line-height: 1.5; }
 .upsell-cta { margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--tn-cian); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; border: none; background: none; padding: 0; }
 
+.ch-info { background: var(--tn-light); border: 1.5px solid var(--tn-cian); border-radius: 8px; padding: .8rem 1rem; margin-bottom: 10px; }
+.ch-info-head { font-size: 12px; font-weight: 600; color: var(--tn-navy); margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+.ch-info-head i { font-size: 14px; color: var(--tn-cian); }
+.ch-info-body { font-size: 12px; color: #005A8A; line-height: 1.55; }
+
 .summary { background: var(--tn-navy); border-radius: var(--radius); padding: 1.25rem; position: sticky; top: 1.5rem; }
 .sum-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #89CCE8; margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
 .sum-title i { font-size: 14px; }
@@ -148,20 +153,20 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
       <div class="card-title"><i class="ti ti-package"></i> 1. Elige un paquete o arma a la medida</div>
       <div class="pkg-grid">
         <div class="pkg-card" data-pkg="basico" onclick="selectPkg('basico')">
-          <div class="pkg-name">Paquete básico</div>
-          <div class="pkg-price">$38,000<span>/mes</span></div>
-          <div class="pkg-desc">Impreso + digital + 4 posteos. Ideal PyMEs y comercios locales.</div>
+          <div class="pkg-name">Ideal PyMEs</div>
+          <div class="pkg-price">$10,000<span>/mes</span></div>
+          <div class="pkg-desc">Impreso: Cuarto de Plana · Digital: Banner web · Redes: 4 posteos/mes.</div>
         </div>
         <div class="pkg-card" data-pkg="estandar" onclick="selectPkg('estandar')">
-          <div class="pkg-badge">+ popular</div>
+          <div class="pkg-badge">★ Más popular</div>
           <div class="pkg-name">Paquete estándar</div>
-          <div class="pkg-price">$78,000<span>/mes</span></div>
-          <div class="pkg-desc">Robaplana + Leaderboard + 8 posteos + mailing mensual NL.</div>
+          <div class="pkg-price">$22,000<span>/mes</span></div>
+          <div class="pkg-desc">Impreso: Robaplana · Digital: Leaderboard · Redes: 8 posteos/mes · Newsletter: mención NL.</div>
         </div>
         <div class="pkg-card" data-pkg="premium" onclick="selectPkg('premium')">
-          <div class="pkg-name">Paquete premium</div>
-          <div class="pkg-price">$165,000<span>/mes</span></div>
-          <div class="pkg-desc">Plana completa + presencia total en todos los canales.</div>
+          <div class="pkg-name">Presencia total</div>
+          <div class="pkg-price">$45,000<span>/mes</span></div>
+          <div class="pkg-desc">Impreso: Plana completa · Digital: todos los espacios · Redes: 12 posteos/mes · Newsletter diario.</div>
         </div>
       </div>
       <div class="pkg-medida" data-pkg="medida" onclick="selectPkg('medida')">
@@ -177,6 +182,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
         <div class="ch-tab" data-ch="digital" onclick="setChannel('digital',this)"><i class="ti ti-world"></i> Digital</div>
         <div class="ch-tab" data-ch="redes" onclick="setChannel('redes',this)"><i class="ti ti-device-mobile"></i> Redes sociales</div>
         <div class="ch-tab" data-ch="mailing" onclick="setChannel('mailing',this)"><i class="ti ti-mail"></i> Newsletter</div>
+        <div class="ch-tab" data-ch="pantallas" onclick="setChannel('pantallas',this)"><i class="ti ti-device-tv"></i> Pantallas</div>
       </div>
       <div class="items-list" id="itemsGrid"></div>
       <div class="upsell" id="upsellBox">
@@ -192,9 +198,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
       <div class="dur-row">
         <div class="dur-btn active" onclick="setDur(1,0,this)">1 mes</div>
         <div class="dur-btn" onclick="setDur(3,10,this)">3 meses <span class="dur-disc">−10%</span></div>
-        <div class="dur-btn" onclick="setDur(6,18,this)">6 meses <span class="dur-disc">−18%</span></div>
-        <div class="dur-btn" onclick="setDur(12,25,this)">12 meses <span class="dur-disc">−25%</span></div>
+        <div class="dur-btn" onclick="setDur(6,15,this)">6 meses <span class="dur-disc">−15%</span></div>
+        <div class="dur-btn" onclick="setDur(12,20,this)">12 meses <span class="dur-disc">−20%</span></div>
       </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:.7rem;line-height:1.6;">
+        Precios antes de IVA (16%) · Arte a entregar 5 días hábiles antes del inicio · Primer mes de prueba disponible para nuevos anunciantes · Arte sin costo adicional si el cliente no tiene agencia.
+      </p>
     </div>
 
   </div>
@@ -276,41 +285,34 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 <script>
 const CATALOG = {
   impreso:[
-    {id:'plana',    name:'Plana completa color',   price:98885, unit:'por publicación'},
-    {id:'mediapl',  name:'Media plana color',       price:49442, unit:'por publicación'},
-    {id:'roba',     name:'Robaplana color',         price:61803, unit:'por publicación'},
-    {id:'cuarto',   name:'Cuarto de plana color',   price:24721, unit:'por publicación'},
-    {id:'cintillo', name:'Cintillo color',          price:19777, unit:'por publicación'},
-    {id:'modulo',   name:'Módulo 3.6×3.9 cm',       price:3200,  unit:'por publicación'},
+    {id:'plana',    name:'Plana completa',          price:18000, unit:'por publicación · media plana en edición impresa de TS'},
+    {id:'mediapl',  name:'Media plana',              price:9000,  unit:'por publicación · página completa en edición impresa de TS'},
+    {id:'cuarto',   name:'Cuarto de plana',          price:5000,  unit:'por publicación · media plana en edición impresa de TS'},
   ],
   digital:[
-    {id:'leader',    name:'Banner Leaderboard',      price:8500,  unit:'/mes'},
-    {id:'billboard', name:'Banner Billboard',         price:11000, unit:'/mes'},
-    {id:'box',       name:'Box Banner 300×250',       price:6500,  unit:'/mes'},
-    {id:'halfpg',    name:'Half Page 300×600',        price:9500,  unit:'/mes'},
-    {id:'notapat',   name:'Nota patrocinada',         price:3500,  unit:'por nota'},
-    {id:'reportaje', name:'Reportaje publicitario',   price:4500,  unit:'por reportaje'},
-    {id:'mobile',    name:'Banner móvil 320×100',     price:4200,  unit:'/mes'},
+    {id:'leader',     name:'Banner Leaderboard',        price:6500,  unit:'/mes · 728×90 px, portada y secciones'},
+    {id:'rectangle',  name:'Banner Rectangle',           price:4500,  unit:'/mes · 300×250 px, dentro de artículos'},
+    {id:'patrocinio', name:'Patrocinio de sección',      price:8000,  unit:'/mes · logo + tagline, exclusivo 1 marca'},
+    {id:'branded',    name:'Branded content',            price:9000,  unit:'por artículo · redactado por TN (Pack 3: $22,000)'},
+    {id:'publirrep',  name:'Publirreportaje',            price:10000, unit:'por publicación · nota completa + historia de marca + CTA'},
   ],
   redes:[
-    {id:'posteo',    name:'Posteo imagen/video',     price:2000, unit:'por posteo'},
-    {id:'historia',  name:'Historia patrocinada',    price:1500, unit:'por historia'},
-    {id:'reel',      name:'Reel publicitario',       price:3500, unit:'por reel'},
-    {id:'live',      name:'Transmisión en vivo',     price:3000, unit:'por transmisión'},
-    {id:'notvideo',  name:'Nota en video',           price:2000, unit:'por nota'},
-    {id:'nottext',   name:'Nota en texto',           price:1200, unit:'por nota'},
-    {id:'entrevista',name:'Entrevista grabada',      price:4000, unit:'por entrevista'},
+    {id:'pack8',   name:'Pack 8 posteos',   price:4200, unit:'/mes · 8 publicaciones en Instagram + Facebook TN'},
+    {id:'pack12',  name:'Pack 12 posteos',  price:7500, unit:'/mes · presencia semanal constante (16 publicaciones)'},
   ],
   mailing:[
-    {id:'mailing',   name:'Mailing masivo',          price:18500, unit:'por envío'},
-    {id:'bannernl',  name:'Banner newsletter',        price:5500,  unit:'por envío'},
-    {id:'notanl',    name:'Nota en newsletter',       price:6500,  unit:'por envío'},
+    {id:'mencion',      name:'Boletín mención (lun-mié-vie)',     price:5000, unit:'/mes · bloque sponsor en newsletter matutino del AMM'},
+    {id:'patrocinado',  name:'Boletín patrocinado (todos los días)', price:6500, unit:'/mes · presencia diaria en el newsletter TN'},
+    {id:'mailing',      name:'Mailing masivo NL',                 price:8000, unit:'por envío · dedicado a toda la base de suscriptores'},
+  ],
+  pantallas:[
+    {id:'pantallastaxi', name:'Pantallas TN — Taxis ejecutivos', price:35000, unit:'/mes · presencia en 200 pantallas digitales, ruta Aeropuerto MTY–Monterrey'},
   ]
 };
 const PKGS = {
-  basico:  {label:'Paquete básico',   price:38000, subs:['2 publicaciones impreso (½ plana color)','1 banner Box web / mes','4 posteos en redes sociales','1 nota patrocinada portal']},
-  estandar:{label:'Paquete estándar', price:78000, subs:['4 publicaciones impreso (robaplana color)','1 banner Leaderboard web / mes','8 posteos en redes sociales','2 notas patrocinadas + 1 reportaje','1 mailing mensual a base NL']},
-  premium: {label:'Paquete premium',  price:165000,subs:['8 publicaciones impreso (plana completa color)','Banner Billboard + Half Page full mes','16 posteos en redes sociales','4 notas + 2 reportajes + 1 entrevista video','2 mailings mensuales + mención newsletter semanal']},
+  basico:  {label:'Paquete Básico (Ideal PyMEs)', price:10000, subs:['Impreso: Cuarto de Plana','Digital: Banner web','Redes: 4 posteos/mes']},
+  estandar:{label:'Paquete Estándar', price:22000, subs:['Impreso: Robaplana','Digital: Leaderboard','Redes: 8 posteos/mes','Newsletter: mención NL']},
+  premium: {label:'Paquete Premium (Presencia total)', price:45000, subs:['Impreso: Plana completa','Digital: todos los espacios','Redes: 12 posteos/mes','Newsletter diario']},
 };
 
 let cart={}, selectedPkg=null, months=1, discount=0, activeChannel='impreso';
@@ -350,7 +352,11 @@ function changeQty(id,delta){
 }
 
 function renderItems(){
-  document.getElementById('itemsGrid').innerHTML=CATALOG[activeChannel].map(item=>{
+  const infoHtml = activeChannel==='pantallas'
+    ? '<div class="ch-info"><div class="ch-info-head"><i class="ti ti-info-circle"></i> Red de pantallas en taxis ejecutivos</div>'
+      + '<div class="ch-info-body">Red de 200 pantallas digitales instaladas en taxis ejecutivos que cubren la ruta del Aeropuerto Internacional de Monterrey (MTY) hacia la ciudad. Audiencia cautiva de viajeros de negocios y ejecutivos durante todo el trayecto.</div></div>'
+    : '';
+  document.getElementById('itemsGrid').innerHTML = infoHtml + CATALOG[activeChannel].map(item=>{
     const qty=cart[item.id]||0, inCart=qty>0;
     return '<div class="item-row'+(inCart?' in-cart':'')+'">'+
       '<div><div class="item-name">'+item.name+'</div><div class="item-meta">'+item.unit+' · '+fmt(item.price)+'</div></div>'+
@@ -406,12 +412,14 @@ function checkUpsell(){
   const hasD=Object.keys(cart).some(id=>CATALOG.digital.find(i=>i.id===id));
   const hasR=Object.keys(cart).some(id=>CATALOG.redes.find(i=>i.id===id));
   const hasM=Object.keys(cart).some(id=>CATALOG.mailing.find(i=>i.id===id));
+  const hasP=Object.keys(cart).some(id=>CATALOG.pantallas.find(i=>i.id===id));
   let msg='',cta='',fn=null;
-  if(selectedPkg==='basico')       {msg='El Paquete Estándar duplica tu presencia en impreso y redes, más mailing mensual — por solo 0,000 adicionales/mes.'; cta='Cambiar a Estándar'; fn=()=>selectPkg('estandar');}
-  else if(selectedPkg==='estandar'){msg='El Paquete Premium te da plana completa, el doble de posteos y entrevista en video. Presencia total en los 3 canales.'; cta='Cambiar a Premium'; fn=()=>selectPkg('premium');}
-  else if(hasI&&!hasD)             {msg='Añade un banner digital (desde ,500/mes) y llega también a los +180K usuarios únicos de norte.tribuna.com.mx.'; cta='Agregar digital'; fn=()=>setChannel('digital',document.querySelector('[data-ch="digital"]'));}
-  else if(hasD&&!hasR)             {msg='Complementa con posteos en redes (+85K seguidores en Facebook) para amplificar el alcance de tu campaña.'; cta='Agregar redes'; fn=()=>setChannel('redes',document.querySelector('[data-ch="redes"]'));}
-  else if((hasI||hasD||hasR)&&!hasM){msg='El mailing a la base segmentada NL (desde 8,500) es el canal de mayor conversión — llega directo al inbox de tomadores de decisión.'; cta='Agregar newsletter'; fn=()=>setChannel('mailing',document.querySelector('[data-ch="mailing"]'));}
+  if(selectedPkg==='basico')       {msg='El Paquete Estándar suma Robaplana, Leaderboard y mención en newsletter — por solo $12,000 adicionales/mes.'; cta='Cambiar a Estándar'; fn=()=>selectPkg('estandar');}
+  else if(selectedPkg==='estandar'){msg='El Paquete Premium te da plana completa, presencia en todos los espacios digitales y newsletter diario — por $23,000 adicionales/mes.'; cta='Cambiar a Premium'; fn=()=>selectPkg('premium');}
+  else if(hasI&&!hasD)             {msg='Añade un banner digital (desde $4,500/mes) y llega también a los 1.5M lectores potenciales del AMM en norte.tribuna.com.mx.'; cta='Agregar digital'; fn=()=>setChannel('digital',document.querySelector('[data-ch="digital"]'));}
+  else if(hasD&&!hasR)             {msg='Complementa con un Pack de posteos en Instagram y Facebook de Tribuna Norte (desde $4,200/mes) para amplificar el alcance de tu campaña.'; cta='Agregar redes'; fn=()=>setChannel('redes',document.querySelector('[data-ch="redes"]'));}
+  else if((hasI||hasD||hasR)&&!hasM){msg='La mención en el newsletter matutino del AMM (desde $5,000/mes) es un canal directo al inbox de tomadores de decisión.'; cta='Agregar newsletter'; fn=()=>setChannel('mailing',document.querySelector('[data-ch="mailing"]'));}
+  else if((hasI||hasD||hasR||hasM)&&!hasP){msg='Suma las pantallas digitales en taxis ejecutivos (desde $35,000/mes) y alcanza directamente a viajeros de negocios en su trayecto desde el aeropuerto.'; cta='Agregar pantallas'; fn=()=>setChannel('pantallas',document.querySelector('[data-ch="pantallas"]'));}
   else { box.classList.remove('show'); return; }
   txt.textContent=msg; ctaLbl.textContent=cta; ctaBtn.onclick=fn;
   box.classList.add('show');
